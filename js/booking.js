@@ -89,7 +89,7 @@
     if (!api) {
       list.innerHTML = '<li class="muted">온라인 신청이 열리면 여기에 이미 예약된 기간이 보여요.</li>';
     } else if (!mine.length) {
-      list.innerHTML = '<li class="free">지금 잡힌 예약이 없어요 🙌</li>';
+      list.innerHTML = '<li class="free">지금 잡힌 예약이 없어요</li>';
     } else {
       mine.sort(function (a, b) { return a.start < b.start ? -1 : 1; }).forEach(function (b) {
         var li = document.createElement("li");

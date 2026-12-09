@@ -4,16 +4,17 @@
    ========================================================= */
 :root {
   --bg: #ffffff;          /* 바탕: 흰색 */
-  --bg-soft: #f7f8f9;     /* 아주 옅은 회색 구역 */
-  --line: #ececee;        /* 구분선 */
-  --text: #1b1d1f;        /* 본문 글자 */
-  --muted: #6b7178;       /* 보조 글자 */
-  --accent: #2b6f8e;      /* 포인트(제주 바다색) */
-  --accent-soft: #eaf3f7;
+  --bg-soft: #f7f6f3;     /* 아주 옅은 모래빛 구역 */
+  --line: #ecebe8;        /* 구분선 */
+  --text: #2a2b2d;        /* 본문 글자: 현무암 차콜 */
+  --muted: #6e6e6a;       /* 보조 글자: 돌담 회색 */
+  --accent: #187a74;      /* 포인트: 성산 앞바다 에메랄드 */
+  --accent-soft: #e8f3f1;
   --kakao: #fee500;       /* 카카오 노란색 */
   --kakao-text: #191919;
-  --radius: 18px;
-  --max: 1120px;
+  --radius: 8px;
+  --max: 1200px;
+  --serif: "Gowun Batang", "Nanum Myeongjo", serif;  /* 제목용 명조 */
 }
 
 * { box-sizing: border-box; }
@@ -96,7 +97,7 @@ p { margin: 0; }
   aspect-ratio: 4 / 3;
 }
 .photo::before {
-  content: "📷  " attr(data-label);
+  content: attr(data-label);
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center; text-align: center;
   padding: 16px; font-size: 14px; font-weight: 600; color: #8a9299;
@@ -480,3 +481,76 @@ html:not(.has-kakao):not(.no-kakao) [data-if-kakao] { display: none; }
 .lg.confirmed { background: var(--text); border-color: var(--text); }
 .booked li.pending { border-color: #f2c94c; background: #fffbea; }
 .booked li.confirmed { border-color: var(--text); }
+
+/* =========================================================
+   제주 감성 (시안 A · 창가의 아침)
+   현무암 차콜 + 성산 바다 에메랄드, 제목은 명조, 사진은 크게
+   ========================================================= */
+.logo { font-family: var(--serif); font-weight: 700; font-size: 24px; }
+.nav a.active { background: transparent; border-radius: 0; box-shadow: inset 0 -2px 0 var(--accent); }
+.hero h1, .section-title, .page-head h1, .cta h2, .facts strong, .room h3,
+.quote, .ask-main h2, .book-done h2, .avail-title { font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em; }
+
+.eyebrow { letter-spacing: 0.12em; }
+.eyebrow.num { color: var(--muted); letter-spacing: 0.16em; }
+
+.btn { border-radius: 999px; }
+.btn-lg { border-radius: 999px; }
+.btn-ghost { background: transparent; border: 1px solid var(--text); }
+.btn-primary:hover { background: #000; }
+
+/* 첫 화면: 제목 왼쪽, 설명·버튼 오른쪽, 아래에 큰 사진 */
+.hero { padding: 72px 0 0; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 32px 48px; align-items: end; }
+.hero h1 { font-size: clamp(34px, 5.2vw, 64px); line-height: 1.25; }
+.hero h1 em { color: inherit; }
+.hero .lead { margin-top: 0; font-size: 17px; }
+.hero .btn-row { margin-top: 22px; }
+.hero-photo { margin-top: 48px; border-radius: 6px; aspect-ratio: 16 / 8.2; }
+.facts { margin-top: 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+.facts div { padding: 28px 8px; border-right: 0; }
+.facts strong { font-size: 30px; color: var(--accent); }
+
+/* 장점: 상자 대신 위쪽 굵은 선 */
+.card { background: transparent; border: 0; border-top: 2px solid var(--text); border-radius: 0; padding: 20px 0 0; }
+
+/* 뷰: 세로 사진 세 장 나란히 */
+.views { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; gap: 24px; }
+.views .photo, .views .photo:first-child { grid-row: auto; min-height: 0; aspect-ratio: 3 / 4; }
+.photo { border-radius: 6px; }
+.room { border-radius: 6px; }
+.room .photo { border-radius: 0; }
+
+/* 손그림 성산 약도 */
+.map { margin: 0; padding: 20px; border-radius: 6px; background: #eef6f5; }
+.map svg { display: block; width: 100%; height: auto; font-family: var(--serif); }
+.map figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+/* 후기: 명조로 읽히게, 형광펜 대신 바다색 굵은 글씨 */
+.review { border-radius: 6px; }
+.review blockquote { font-family: var(--serif); font-size: 17px; line-height: 1.8; }
+.review blockquote b, .dine-quotes blockquote b { background: none; color: var(--accent); }
+.dine-photo { border-radius: 6px; }
+
+/* 마지막 행동 유도: 현무암 색 띠 */
+.cta { background: var(--text); color: #fff; border-radius: 6px; padding: 80px 24px; }
+.cta p { color: #c9c9c4; }
+.cta .btn-primary { background: var(--accent); }
+.cta .btn-primary:hover { background: #136660; }
+.cta .btn-ghost { color: #fff; border-color: #fff; }
+
+@media (max-width: 960px) {
+  .hero-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .hero { padding-top: 40px; }
+  .hero-photo { margin-top: 32px; aspect-ratio: 3 / 2; }
+  .facts div { padding: 20px 4px; }
+  .facts div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .facts strong { font-size: 24px; }
+  .cards { gap: 24px; }
+  .views { grid-template-columns: 1fr; }
+  .views .photo, .views .photo:first-child { aspect-ratio: 4 / 5; }
+  .map { padding: 12px; }
+}
+.room .badge { align-self: flex-start; }
