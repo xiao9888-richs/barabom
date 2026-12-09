@@ -300,7 +300,7 @@ td b { font-weight: 800; }
   .logo small { display: none; }
   .nav a { padding: 8px 11px; font-size: 14px; }
   .hero { padding-top: 40px; }
-  .hero-photo { aspect-ratio: 4 / 5; border-radius: 20px; }
+  .hero-photo { aspect-ratio: 3 / 2; border-radius: 20px; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .facts div:nth-child(2) { border-right: 0; }
   .facts div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
