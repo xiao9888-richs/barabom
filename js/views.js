@@ -10,6 +10,12 @@
   var COUNT = originals.length;
   if (COUNT < 2) return;
 
+  // 디자인 파일(style.css)이 옛날 것이면 고리 대신 원래처럼 3장 나란히 둬요.
+  views.classList.add("is-ring");
+  var cssReady = getComputedStyle(views).perspective !== "none";
+  views.classList.remove("is-ring");
+  if (!cssReady) return;
+
   var ctrl = document.querySelector("#view .views-ctrl");
   var hint = document.querySelector("#view .views-hint");
   var countEl = ctrl && ctrl.querySelector(".views-count");
