@@ -97,20 +97,57 @@
           <h2 class="section-title">매일 아침, 창문을 여는 이유</h2>
           <p class="section-desc">방마다 바라보는 풍경이 달라요. 성산일출봉, 우도 바다, 그리고 정겨운 성산 마을까지.</p>
         </div>
-        <div class="views">
-          <div class="photo" data-label="성산일출봉뷰 사진 (view-ilchul.jpg)">
+        <!-- 사진 고리: 끌거나 ← → 버튼으로 돌리고, 사진을 누르면 크게 보기 + 방 정보.
+             방 정보를 바꾸려면 아래 data-… 글자만 고치면 돼요. -->
+        <div class="views" aria-label="창밖 풍경 사진">
+          <div class="photo" data-label="성산일출봉뷰 사진 (view-ilchul.jpg)"
+               data-view="성산일출봉뷰" data-rooms="201 / 206 / 306호"
+               data-info="206호 · 306호 (5평) / 201호 (6평)|슈퍼싱글 침대 (201호는 퀸 침대)|306호는 발코니 · 공기청정기|창밖으로 성산일출봉"
+               data-price="17만 원~" data-room="206">
             <img src="images/view-ilchul.jpg" alt="객실에서 본 성산일출봉">
             <span class="tag">성산일출봉뷰 · 201 / 206 / 306호</span>
           </div>
-          <div class="photo" data-label="우도뷰 사진 (view-udo.jpg)">
+          <div class="photo" data-label="우도뷰 사진 (view-udo.jpg)"
+               data-view="우도뷰" data-rooms="202 / 302호"
+               data-info="202호 · 302호 (5평)|202호 슈퍼싱글 침대 2개 (2인)|302호 퀸 침대 1개|창밖으로 우도 방향 바다"
+               data-price="25만 원" data-room="202">
             <img src="images/view-udo.jpg" alt="객실에서 본 우도 방향 바다">
             <span class="tag">우도뷰 · 202 / 302호</span>
           </div>
-          <div class="photo" data-label="마을뷰 사진 (view-village.jpg)">
+          <div class="photo" data-label="마을뷰 사진 (view-village.jpg)"
+               data-view="마을뷰" data-rooms="203 / 303호"
+               data-info="203호 · 303호 (7평)|퀸 침대 2개 · 식탁|둘이 지내도 넉넉한 크기|조용한 성산 마을 풍경"
+               data-price="28만 원" data-room="203">
             <img src="images/view-village.jpg" alt="객실에서 본 성산 마을">
             <span class="tag">마을뷰 · 203 / 303호</span>
           </div>
         </div>
+        <div class="views-ctrl" hidden>
+          <button type="button" class="views-btn" data-dir="-1" aria-label="이전 풍경">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="views-now" aria-live="polite"><span class="views-count">01 / 03</span><span class="views-name">성산일출봉뷰 · 201 / 206 / 306호</span></p>
+          <button type="button" class="views-btn" data-dir="1" aria-label="다음 풍경">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="views-hint" hidden>사진을 옆으로 끌어 보세요 · 누르면 크게 보여요</p>
+
+        <dialog class="view-dialog" aria-labelledby="view-dialog-title">
+          <div class="view-dialog-inner">
+            <div class="view-dialog-photo"><img src="" alt=""></div>
+            <div class="view-dialog-body">
+              <span class="eyebrow">창밖 풍경</span>
+              <h3 id="view-dialog-title"></h3>
+              <ul class="view-dialog-info"></ul>
+              <div class="price"><small>1주 임대료</small><strong></strong></div>
+              <a class="btn btn-primary view-dialog-book" href="reservation.html#book">이 방 예약 신청</a>
+            </div>
+            <button type="button" class="view-dialog-close" aria-label="닫기">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </dialog>
         <p class="quote">“관광지는 <span>잠깐 보고</span> 오는 곳, 바라봄은 <span>매일 보는</span> 곳.”</p>
       </div>
     </section>
@@ -371,5 +408,6 @@
 
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/views.js"></script>
 </body>
 </html>
