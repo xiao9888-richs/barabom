@@ -16,5 +16,5 @@ window.SITE_CONFIG = {
 
   // 예약 신청서를 받을 구글 Apps Script 주소 ("웹 앱 URL", https://script.google.com/macros/s/.../exec)
   // README.md 의 '예약 신청서 연결하기'를 따라 만든 뒤 붙여 넣으세요. 비어 있으면 신청서는 '준비 중'으로 보여요.
-  reservationApiUrl: "",
+  reservationApiUrl: "https://script.google.com/macros/s/AKfycbyeZYITsR5uFTwgax2DF9mr2izMD6B-iPCFsSdjOD0eIEjUxm7EQdrngTRNVXVeaIHYbQ/exec",
 };
