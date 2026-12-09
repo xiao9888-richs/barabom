@@ -124,6 +124,16 @@
   roomSel.addEventListener("change", function () { fillGuests(); render(); });
   ["bk-checkin", "bk-weeks"].forEach(function (id) { $(id).addEventListener("change", render); $(id).addEventListener("input", render); });
   fillGuests();
+
+  // 첫 화면 '빈 방 찾기'에서 넘어온 값(checkin · weeks · guests)을 미리 채우기
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var ci = q.get("checkin"), wk = q.get("weeks"), gs = q.get("guests");
+    if (ci && /^\d{4}-\d{2}-\d{2}$/.test(ci) && ci >= todayYmd()) $("bk-checkin").value = ci;
+    if (wk && [].some.call(weeksSel.options, function (o) { return o.value === wk; })) weeksSel.value = wk;
+    var gSel = $("bk-guests");
+    if (gs && [].some.call(gSel.options, function (o) { return o.value === gs; })) gSel.value = gs;
+  })();
   render();
 
   /* ---------- 연결 상태 ---------- */
