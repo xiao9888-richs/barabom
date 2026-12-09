@@ -9,7 +9,7 @@
   <meta property="og:title" content="바라봄 | 제주 성산 단기임대">
   <meta property="og:description" content="창문 너머 성산일출봉. 1주 17만 원부터, 장기 할인 최대 10%.">
   <meta property="og:image:alt" content="바라봄 객실 창밖의 성산일출봉">
-  <meta property="og:image" content="images/ilchul-wide.jpg">
+  <meta property="og:image" content="images/hero.jpg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,76 +30,26 @@
   </header>
 
   <main>
-    <!-- 1. 첫 화면: 큰 제목 · 풍경 탭 · 빈 방 찾기 · 와이드 풍경 -->
+    <!-- 1. 첫 화면 -->
     <section class="hero">
       <div class="container">
         <div class="hero-top">
-          <h1><span class="rise">창문 너머 성산일출봉,</span><span class="rise">이번엔 살아보기</span></h1>
-          <p class="lead rise d2">성산일출봉까지 걸어서 3분. 파티 없는 조용한 숙소에서 <br>1주부터 한 달 이상, 제주의 아침을 매일.</p>
-        </div>
-
-        <div class="view-tabs rise d3" role="tablist" aria-label="창밖 풍경 고르기">
-          <button type="button" class="view-tab" role="tab" data-view="peak" aria-selected="true" aria-controls="hero-scene"><svg viewBox="0 0 24 24" fill="none" stroke="#187a74" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19 L9 7 L13 13 L16 9 L22 19 Z"/></svg>성산일출봉뷰</button>
-          <button type="button" class="view-tab" role="tab" data-view="sea" aria-selected="false" aria-controls="hero-scene"><svg viewBox="0 0 24 24" fill="none" stroke="#187a74" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 q2.5 -3 5 0 t5 0 t5 0 t5 0"/><path d="M2 16 q2.5 -3 5 0 t5 0 t5 0 t5 0"/></svg>우도뷰</button>
-          <button type="button" class="view-tab" role="tab" data-view="town" aria-selected="false" aria-controls="hero-scene"><svg viewBox="0 0 24 24" fill="none" stroke="#187a74" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L9 6 L15 11 V20 H3 Z"/><path d="M15 13 L18 10 L21 13 V20 H15"/></svg>마을뷰</button>
-        </div>
-
-        <!-- 빈 방 찾기: 고른 값이 예약 화면 신청서에 미리 채워져요 -->
-        <form class="finder rise d4" action="reservation.html" method="get">
-          <label class="finder-cell">
-            <span>방</span>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="#187a74" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18 V8"/><path d="M3 13 H21 V18"/><path d="M7 13 V10 H12 V13"/></svg>
-              <select name="room" id="hf-room">
-                <option value="206" data-view="peak" data-max="1">206호 · 슈퍼싱글 · 1주 17만 원</option>
-                <option value="306" data-view="peak" data-max="1">306호 · 발코니 · 1주 17만 원</option>
-                <option value="201" data-view="peak" data-max="1">201호 · 퀸 · 1주 25만 원</option>
-                <option value="202" data-view="sea" data-max="2">202호 · 싱글 2개 · 1주 25만 원</option>
-                <option value="302" data-view="sea" data-max="2">302호 · 퀸 · 1주 25만 원</option>
-                <option value="203" data-view="town" data-max="2">203호 · 퀸 2개 · 1주 28만 원</option>
-                <option value="303" data-view="town" data-max="2">303호 · 퀸 2개 · 1주 28만 원</option>
-              </select>
-            </div>
-          </label>
-          <label class="finder-cell">
-            <span>입주일</span>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="#187a74" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10 H21 M8 3 V7 M16 3 V7"/></svg>
-              <input type="date" name="checkin" id="hf-checkin">
-            </div>
-          </label>
-          <label class="finder-cell">
-            <span>기간</span>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="#187a74" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7 V12 L15 14"/></svg>
-              <select name="weeks" id="hf-weeks">
-                <option value="1">1주</option>
-                <option value="2">2주</option>
-                <option value="3">3주</option>
-                <option value="4" selected>4주 · 5% 할인</option>
-                <option value="8">8주 · 7% 할인</option>
-                <option value="12">12주 · 10% 할인</option>
-              </select>
-            </div>
-          </label>
-          <label class="finder-cell">
-            <span>인원</span>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="#187a74" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21 C4 16 8 14 12 14 C16 14 20 16 20 21"/></svg>
-              <select name="guests" id="hf-guests">
-                <option value="1">1명</option>
-                <option value="2">2명</option>
-              </select>
-            </div>
-          </label>
-          <div class="finder-go">
-            <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 L21 21"/></svg>빈 방 찾기</button>
+          <div>
+            <span class="eyebrow">제주 동쪽 · 성산 — 1주부터 한 달 살기</span>
+            <h1>창문 너머 <em>성산일출봉</em>,<br>이번엔 여행 말고 살아보기</h1>
           </div>
-        </form>
+          <div>
+            <p class="lead">유네스코 세계자연유산 성산일출봉까지 걸어서 3분. 파티 없는 조용한 숙소 ‘바라봄’에서 1주부터 한 달 이상, 제주의 아침을 매일 맞이해 보세요.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="reservation.html#book">예약 신청하기</a>
+              <a class="btn btn-ghost" href="#rooms">방 둘러보기</a>
+            </div>
+          </div>
+        </div>
 
-        <figure class="scene" id="hero-scene" role="tabpanel">
-          <picture>
-            <source media="(max-width: 720px)" srcset="images/ilchul-street.jpg">
-            <img src="images/ilchul-wide.jpg" alt="바라봄 창밖으로 보이는 성산일출봉과 성산 마을">
-          </picture>
-          <figcaption class="scene-chip"><b>성산일출봉</b><span>33.46° N 126.94° E</span></figcaption>
-        </figure>
+        <div class="photo hero-photo" data-label="메인 사진: 창밖으로 보이는 성산일출봉 (hero.jpg)">
+          <img src="images/hero.jpg" alt="바라봄 객실 창밖으로 보이는 성산일출봉">
+        </div>
 
         <div class="facts">
           <div><strong>도보 3분</strong><span>성산일출봉까지</span></div>
