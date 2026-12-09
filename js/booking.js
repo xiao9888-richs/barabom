@@ -7,7 +7,8 @@
   var cfg = window.SITE_CONFIG || {};
   var api = (cfg.reservationApiUrl || "").trim();
   var rooms = window.ROOMS || [];
-  var blocked = [];          // [{room, start, end}] — 이미 예약된 기간
+  var blocked = [];          // [{room, start, end, status}] — 이미 예약된 기간 (status: confirmed=예약완료, pending=대기)
+  var loaded = false;
   var $ = function (id) { return document.getElementById(id); };
   var won = function (n) { return n.toLocaleString("ko-KR") + "원"; };
 
@@ -92,7 +93,8 @@
     } else {
       mine.sort(function (a, b) { return a.start < b.start ? -1 : 1; }).forEach(function (b) {
         var li = document.createElement("li");
-        li.textContent = pretty(b.start) + " ~ " + pretty(b.end);
+        li.textContent = pretty(b.start) + " ~ " + pretty(b.end) + (b.status === "pending" ? " · 대기" : " · 예약완료");
+        li.className = b.status;
         list.appendChild(li);
       });
     }
@@ -110,10 +112,13 @@
   // 신청서가 화면에 보일 때는 아래 떠 있는 '예약 신청하기' 버튼을 숨김 (입력칸을 가리지 않게)
   var sticky = document.querySelector(".sticky-cta");
   if (sticky && window.IntersectionObserver) {
+    var onScreen = {};
     var stickyObs = new IntersectionObserver(function (entries) {
-      sticky.classList.toggle("is-hidden", entries[0].isIntersecting);
+      entries.forEach(function (en) { onScreen[en.target.id] = en.isIntersecting; });
+      sticky.classList.toggle("is-hidden", !!(onScreen.book || onScreen.availability));
     });
     stickyObs.observe(document.getElementById("book"));
+    stickyObs.observe(document.getElementById("availability"));
   }
 
   roomSel.addEventListener("change", function () { fillGuests(); render(); });
@@ -135,12 +140,72 @@
         if (data && data.ok && Array.isArray(data.blocked)) {
           blocked = data.blocked.filter(function (b) {
             return b && /^\d{3}$/.test(b.room) && /^\d{4}-\d{2}-\d{2}$/.test(b.start) && /^\d{4}-\d{2}-\d{2}$/.test(b.end);
+          }).map(function (b) {
+            return { room: b.room, start: b.start, end: b.end, status: b.status === "대기" ? "pending" : "confirmed" };
           });
+          loaded = true;
         }
         render();
+        renderCal();
       })
       .catch(function () { clearTimeout(timer); render(); });
   }
+
+  /* ---------- 예약 현황 달력 ---------- */
+  var calOffset = 0; // 0 = 이번 달
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  function statusOn(roomId, day) {
+    var hit = blocked.filter(function (b) { return b.room === roomId && b.start <= day && day < b.end; });
+    if (!hit.length) return "";
+    return hit.some(function (b) { return b.status === "confirmed"; }) ? "confirmed" : "pending";
+  }
+  function renderCal() {
+    var wrap = $("availability");
+    if (!api || !loaded) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth() + calOffset;
+    y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+    var days = new Date(y, m + 1, 0).getDate(), today = todayYmd();
+    $("cal-month").textContent = y + "년 " + (m + 1) + "월";
+    $("cal-prev").disabled = calOffset <= 0;
+    $("cal-next").disabled = calOffset >= 11;
+
+    var head = '<thead><tr><th class="rm" scope="col">객실</th>';
+    for (var d = 1; d <= days; d++) {
+      var wd = new Date(y, m, d).getDay();
+      var hd = y + "-" + pad(m + 1) + "-" + pad(d);
+      head += '<th scope="col" class="' + (wd === 0 ? "sun" : wd === 6 ? "sat" : "") + (hd === today ? " today" : "") + '">' + d + "<small>" + (hd === today ? "오늘" : WEEK[wd]) + "</small></th>";
+    }
+    head += "</tr></thead>";
+    var body = "<tbody>";
+    rooms.forEach(function (r) {
+      body += '<tr><th class="rm" scope="row">' + r.name + "<small>" + r.view.split(" ·")[0] + "</small></th>";
+      for (var d = 1; d <= days; d++) {
+        var day = y + "-" + pad(m + 1) + "-" + pad(d);
+        var st = statusOn(r.id, day), past = day < today;
+        var cls = st || (past ? "past" : "free");
+        var label = r.name + " " + (m + 1) + "월 " + d + "일 " + (st === "confirmed" ? "예약 완료" : st === "pending" ? "예약 대기" : past ? "지난 날짜" : "예약 가능");
+        body += '<td class="' + cls + '">' + (!st && !past
+          ? '<button type="button" data-room="' + r.id + '" data-day="' + day + '" aria-label="' + label + '"></button>'
+          : '<span aria-label="' + label + '"></span>') + "</td>";
+      }
+      body += "</tr>";
+    });
+    $("cal").innerHTML = head + body + "</tbody>";
+    // 휴대폰처럼 좁은 화면에서는 오늘 날짜가 보이도록 옆으로 밀어 둠
+    var sc = document.querySelector(".cal-scroll"), th = $("cal").querySelector("thead th.today"), rm = $("cal").querySelector("th.rm");
+    sc.scrollLeft = th && rm ? Math.max(0, th.offsetLeft - rm.offsetWidth - 2 * th.offsetWidth) : 0;
+  }
+  $("cal-prev").addEventListener("click", function () { if (calOffset > 0) { calOffset--; renderCal(); } });
+  $("cal-next").addEventListener("click", function () { if (calOffset < 11) { calOffset++; renderCal(); } });
+  $("cal").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-room]");
+    if (!b) return;
+    roomSel.value = b.getAttribute("data-room");
+    $("bk-checkin").value = b.getAttribute("data-day");
+    fillGuests(); render();
+    $("book").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   /* ---------- 신청 보내기 ---------- */
   function showError(msg) {

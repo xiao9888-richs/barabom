@@ -4,7 +4,8 @@
  * 하는 일
  *  1) 홈페이지 예약 신청서를 받아 이 구글 시트의 '예약신청' 탭에 한 줄씩 저장
  *  2) 신청이 들어오면 사장님 메일로 알림
- *  3) 홈페이지에 "이미 예약된 기간"(방 + 날짜만, 개인정보 없음)을 알려 줌
+ *  3) 홈페이지에 "이미 예약된 기간"(방 + 날짜 + 확정/대기, 개인정보 없음)을 알려 줌
+ *  4) 시트에서 '결제방법'을 고르면 상태를 자동으로 '확정'으로 바꾸고 결제금액 · 결제일을 채움
  *
  * 사용법은 jeju-stay/README.md 의 '예약 신청서 연결하기'를 보세요.
  * 아래 OWNER_EMAIL 만 고치면 됩니다. (비워 두면 이 시트 주인 메일로 보내요)
@@ -18,7 +19,9 @@ var SHEET_NAME = '예약신청';
 var BLOCKING_STATUSES = ['대기', '확정'];
 
 var HEADERS = ['신청번호', '접수시각', '상태', '객실', '입주일', '퇴실일', '기간(주)', '인원',
-  '이름', '연락처', '차량', '요청사항', '예상금액(원)', '메모'];
+  '이름', '연락처', '차량', '요청사항', '예상금액(원)', '메모', '결제방법', '결제금액(원)', '결제일'];
+var COL = { status: 3, total: 13, payMethod: 15, payAmount: 16, payDate: 17 }; // 칸 번호 (A=1)
+var PAY_METHODS = ['카드', '계좌이체', '현금'];
 
 // 객실 정보 (홈페이지 js/rooms.js 와 같게 유지)
 var ROOMS = {
@@ -108,7 +111,7 @@ function blockedRanges(rows) {
     var roomId = String(r[3] || '').slice(0, 3);
     var s = toDate(r[4]), e = toDate(r[5]);
     if (!ROOMS[roomId] || !s || !e) return;
-    out.push({ room: roomId, start: ymd(s), end: ymd(e) });
+    out.push({ room: roomId, start: ymd(s), end: ymd(e), status: status });
   });
   return out;
 }
@@ -134,10 +137,42 @@ function sheet_() {
     // 상태 칸은 목록에서 고르게
     var rule = SpreadsheetApp.newDataValidation().requireValueInList(['대기', '확정', '취소'], true).build();
     sh.getRange('C2:C').setDataValidation(rule);
+    sh.getRange('O2:O').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(PAY_METHODS, true).build());
+    sh.getRange('Q:Q').setNumberFormat('@');
     // 날짜 칸은 글자로 저장(시간대 문제 방지)
     sh.getRange('E:F').setNumberFormat('@');
   }
+  // 예전 버전으로 만든 시트에 '결제' 칸이 없으면 추가
+  if (sh.getLastColumn() < HEADERS.length || sh.getRange(1, COL.payMethod).getValue() !== HEADERS[COL.payMethod - 1]) {
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
+    var payRule = SpreadsheetApp.newDataValidation().requireValueInList(PAY_METHODS, true).build();
+    sh.getRange(2, COL.payMethod, sh.getMaxRows() - 1, 1).setDataValidation(payRule);
+    sh.getRange(2, COL.payDate, sh.getMaxRows() - 1, 1).setNumberFormat('@');
+  }
   return sh;
+}
+
+/** 시트에서 결제방법을 고르면 → 상태 '확정', 결제금액 · 결제일 자동 기입
+ *  (구글 시트가 칸을 고칠 때마다 자동으로 불러요. 따로 설정할 필요 없어요) */
+function onEdit(e) {
+  if (!e || !e.range) return;
+  var sh = e.range.getSheet();
+  if (sh.getName() !== SHEET_NAME || e.range.getRow() < 2) return;
+  if (e.range.getColumn() > COL.payMethod || e.range.getLastColumn() < COL.payMethod) return;
+  for (var row = e.range.getRow(); row <= e.range.getLastRow(); row++) {
+    var method = String(sh.getRange(row, COL.payMethod).getValue() || '').trim();
+    if (PAY_METHODS.indexOf(method) === -1) continue;
+    markPaid_(sh, row);
+  }
+}
+
+function markPaid_(sh, row) {
+  var statusCell = sh.getRange(row, COL.status);
+  if (String(statusCell.getValue()).trim() !== '취소') statusCell.setValue('확정');
+  var amount = sh.getRange(row, COL.payAmount);
+  if (amount.getValue() === '') amount.setValue(sh.getRange(row, COL.total).getValue());
+  var date = sh.getRange(row, COL.payDate);
+  if (date.getValue() === '') date.setValue(todayKst_());
 }
 
 function dataRows_(sh) {
@@ -204,5 +239,5 @@ function doPost(e) {
 
 // 노드(node)에서 검사할 때만 쓰는 부분 — 구글에서는 무시돼요.
 if (typeof module !== 'undefined') {
-  module.exports = { validate: validate, estimate: estimate, overlaps: overlaps, blockedRanges: blockedRanges, parseYmd: parseYmd, ROOMS: ROOMS };
+  module.exports = { onEdit: onEdit, validate: validate, estimate: estimate, overlaps: overlaps, blockedRanges: blockedRanges, parseYmd: parseYmd, ROOMS: ROOMS };
 }

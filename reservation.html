@@ -31,6 +31,29 @@
       </div>
     </section>
 
+    <!-- 예약 현황 달력 (구글 시트와 자동 연결) -->
+    <section id="availability" class="avail-wrap" hidden>
+      <div class="container">
+        <div class="avail-head">
+          <div>
+            <h2 class="avail-title">예약 현황</h2>
+            <p class="avail-desc">빈 칸을 누르면 그 방 · 그 날짜로 신청서가 채워져요.</p>
+          </div>
+          <div class="avail-nav">
+            <button type="button" class="nav-btn" id="cal-prev" aria-label="이전 달">‹</button>
+            <strong id="cal-month"></strong>
+            <button type="button" class="nav-btn" id="cal-next" aria-label="다음 달">›</button>
+          </div>
+        </div>
+        <div class="cal-scroll"><table class="cal" id="cal"></table></div>
+        <ul class="cal-legend">
+          <li><i class="lg free"></i>예약 가능</li>
+          <li><i class="lg pending"></i>예약 대기 (신청 확인 중)</li>
+          <li><i class="lg confirmed"></i>예약 완료</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- 0. 예약 신청서 -->
     <section id="book">
       <div class="container booking">

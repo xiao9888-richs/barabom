@@ -241,13 +241,13 @@ p { margin: 0; }
 .step p { color: var(--muted); font-size: 15px; }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
-table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 15px; }
-th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
-th { font-size: 13px; color: var(--muted); font-weight: 700; background: var(--bg-soft); }
-tr:last-child td { border-bottom: 0; }
-td.num { text-align: right; font-variant-numeric: tabular-nums; }
-th.num { text-align: right; }
-td b { font-weight: 800; }
+.table-wrap table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 15px; }
+.table-wrap th, .table-wrap td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table-wrap th { font-size: 13px; color: var(--muted); font-weight: 700; background: var(--bg-soft); }
+.table-wrap tr:last-child td { border-bottom: 0; }
+.table-wrap td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-wrap th.num { text-align: right; }
+.table-wrap td b { font-weight: 800; }
 
 .info-grid { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .info { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: #fff; }
@@ -317,16 +317,16 @@ td b { font-weight: 800; }
 /* 휴대폰에서는 요금표를 방마다 카드 모양으로 보여 줍니다 */
 @media (max-width: 720px) {
   .table-wrap { border: 0; background: transparent; overflow: visible; }
-  table { min-width: 0; }
-  thead { display: none; }
-  table, tbody, tr, td { display: block; width: 100%; }
-  tr { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 18px; margin-bottom: 12px; }
-  td { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; white-space: normal; text-align: right; }
-  td::before { content: attr(data-label); color: var(--muted); font-size: 14px; text-align: left; }
-  td:first-child { display: block; text-align: left; font-size: 17px; padding: 12px 0; }
-  td:last-child { border-bottom: 0; }
-  td:first-child::before { content: none; }
-  td.num { text-align: right; }
+  .table-wrap table { min-width: 0; }
+  .table-wrap thead { display: none; }
+  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: 100%; }
+  .table-wrap tr { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 18px; margin-bottom: 12px; }
+  .table-wrap td { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; white-space: normal; text-align: right; }
+  .table-wrap td::before { content: attr(data-label); color: var(--muted); font-size: 14px; text-align: left; }
+  .table-wrap td:first-child { display: block; text-align: left; font-size: 17px; padding: 12px 0; }
+  .table-wrap td:last-child { border-bottom: 0; }
+  .table-wrap td:first-child::before { content: none; }
+  .table-wrap td.num { text-align: right; }
 }
 
 /* ---------- 후기 ---------- */
@@ -443,3 +443,40 @@ html:not(.has-kakao):not(.no-kakao) [data-if-kakao] { display: none; }
 
 .mini-total { display: none; margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; }
 @media (max-width: 960px) { .mini-total:not([hidden]) { display: block; } }
+
+/* ---------- 예약 현황 달력 ---------- */
+.avail-wrap { padding: 8px 0 40px; scroll-margin-top: 80px; }
+.avail-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.avail-title { font-size: 22px; font-weight: 800; }
+.avail-desc { margin-top: 4px; color: var(--muted); font-size: 14px; }
+.avail-nav { display: flex; align-items: center; gap: 10px; }
+.avail-nav strong { min-width: 104px; text-align: center; font-size: 17px; }
+.nav-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 22px; line-height: 1; cursor: pointer; color: var(--text); }
+.nav-btn:disabled { opacity: .35; cursor: default; }
+.cal-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; -webkit-overflow-scrolling: touch; }
+.cal { border-collapse: separate; border-spacing: 0; min-width: 0; width: 100%; font-size: 12px; }
+.cal th, .cal td { padding: 0; border: 0; white-space: nowrap; text-align: center; }
+.cal thead th { padding: 8px 0 6px; font-weight: 700; color: var(--text); background: #fff; min-width: 28px; }
+.cal thead th small { display: block; font-size: 10px; font-weight: 500; color: var(--muted); }
+.cal thead th.sun, .cal thead th.sun small { color: #d1453b; }
+.cal thead th.sat, .cal thead th.sat small { color: var(--accent); }
+.cal th.rm { position: sticky; left: 0; z-index: 1; background: #fff; text-align: left; padding: 6px 12px; font-size: 13px; font-weight: 800; min-width: 76px; border-right: 1px solid var(--line); }
+.cal th.rm small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+.cal tbody tr + tr th, .cal tbody tr + tr td { border-top: 1px solid var(--line); }
+.cal td { height: 44px; min-width: 28px; }
+.cal td > * { display: block; width: calc(100% - 4px); height: 30px; margin: 0 auto; border-radius: 6px; }
+.cal td button { border: 0; padding: 0; background: transparent; cursor: pointer; }
+.cal td.free button:hover, .cal td.free button:focus-visible { background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; }
+.cal td.confirmed > * { background: var(--text); }
+.cal td.pending > * { background: repeating-linear-gradient(135deg, #f2c94c 0 4px, #fff3c4 4px 8px); }
+.cal td.past > * { background: var(--bg-soft); }
+.cal thead th.today { color: #fff; background: var(--accent); border-radius: 8px; }
+.cal thead th.today small { color: #fff; }
+.cal-legend { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+.cal-legend li { display: flex; align-items: center; gap: 6px; }
+.lg { display: inline-block; width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line); }
+.lg.free { background: #fff; }
+.lg.pending { background: repeating-linear-gradient(135deg, #f2c94c 0 4px, #fff3c4 4px 8px); border-color: #f2c94c; }
+.lg.confirmed { background: var(--text); border-color: var(--text); }
+.booked li.pending { border-color: #f2c94c; background: #fffbea; }
+.booked li.confirmed { border-color: var(--text); }
